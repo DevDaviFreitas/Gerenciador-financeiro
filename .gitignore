@@ -1,0 +1,27 @@
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+# Bytecode e cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Base de dados SQLite local e ficheiros auxiliares
+*.db
+*.sqlite
+*.sqlite3
+gerenciador.db-journal
+gerenciador.db-wal
+gerenciador.db-shm
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+
+# Editor e sistema operativo
+.vscode/
+.DS_Store
+Thumbs.db

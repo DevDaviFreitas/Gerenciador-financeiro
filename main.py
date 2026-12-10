@@ -1,6 +1,7 @@
 from models import Transacao, Carteira
 import os
 from time import sleep
+from database import nova_transacao, tabela_carteira, tabela_transacao,ver_saldo,listar_transacoes
 
 def descricao():
     desc = input("Digite a descrição da sua transação: ")
@@ -29,7 +30,7 @@ def categoria():
     
     return cat
 
-def menu(carteira):
+def menu():
     
     while True:
     
@@ -50,19 +51,22 @@ def menu(carteira):
         match escolha:
         
             case 1:
-                main(carteira)
+                main()
             case 2:
                 print("Saindo....")
                 sleep(1)
                 os.system("cls")
                 return
             case 3:
-                print(carteira)
+                saldo = ver_saldo()
+                print(f"Saldo atual: {saldo:.2f}")
                 input("Pressione enter para continuar")
                 os.system("cls")
                 
             case 4:
-                carteira.listar_transacoes()
+                transacoes = listar_transacoes()
+                for desc,val,tipo,cat in transacoes:
+                    print(f"[{tipo}] {desc} / {cat} / R$ {val:.2f}")
                 input("Pressione enter para continuar")
                 os.system("cls")
             case _:
@@ -83,20 +87,16 @@ def menu(carteira):
             else:
                 print("Escolha uma opção válida")   
 
-    
-    
-            
-    
-
-def main(carteira):
+def main():
     desc = descricao()
     val = valor()
     tip =tipo()
     cat = categoria()
-    t1 = Transacao(desc,val,tip,cat)
-    carteira.adicionar_transacao(t1)
+    nova_transacao(desc,val,tip,cat)
+    
     
 if __name__ == "__main__":
-    saldo = float(input("Digite seu saldo atual: "))
-    cart = Carteira(saldo)
-    menu(cart)
+    
+    tabela_carteira()
+    tabela_transacao()
+    menu()
