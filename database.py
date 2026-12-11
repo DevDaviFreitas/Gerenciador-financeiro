@@ -124,7 +124,7 @@ def listar_transacoes():
     
     cursor.execute(
         """
-        SELECT descricao,valor,tipo,categoria
+        SELECT id,descricao,valor,tipo,categoria
         FROM transacao
         ORDER BY id DESC
         """)
@@ -135,7 +135,50 @@ def listar_transacoes():
     if not lista:
         return lista
     return lista
+
+def deletar_transacao(id):
     
+    conexao = conectar()
+    cursor = conexao.cursor()
+    
+    cursor.execute(
+        """
+        SELECT valor,tipo
+        FROM transacao
+        WHERE id = ?
+        """,(id,))
+    
+    resultado = cursor.fetchone()
+    
+    if resultado is None:
+        return False
+    
+    valor,tipo = resultado
+    
+    if tipo == "entrada":
+        cursor.execute(
+            """
+            UPDATE carteira
+            SET saldo = saldo - ?
+            WHERE id = ?
+            """,(valor,1))
+    else:
+        cursor.execute(
+           """
+            UPDATE carteira
+            SET saldo = saldo + ?
+            WHERE id = ?
+                
+            """,(valor,1))
+    
+    cursor.execute(
+        
+        """
+        DELETE FROM transacao
+        WHERE id = ?
+        """,(id,))
+    
+    fechar(conexao,cursor)
     
         
     

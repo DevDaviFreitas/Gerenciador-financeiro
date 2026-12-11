@@ -1,7 +1,7 @@
 from models import Transacao, Carteira
 import os
 from time import sleep
-from database import nova_transacao, tabela_carteira, tabela_transacao,ver_saldo,listar_transacoes
+from database import nova_transacao, tabela_carteira, tabela_transacao,ver_saldo,listar_transacoes,deletar_transacao
 
 def descricao():
     desc = input("Digite a descrição da sua transação: ")
@@ -38,7 +38,9 @@ def menu():
         print("--2--Sair")
         print("--3--Ver Saldo")
         print("--4--Ver Historico de transações")
+        print("--5--Deletar uma transação")
     
+        print()
         escolha = input("Escolha uma das opções acima: ")
         
         if not escolha.strip().isdigit():
@@ -59,16 +61,23 @@ def menu():
                 return
             case 3:
                 saldo = ver_saldo()
+                print()
                 print(f"Saldo atual: {saldo:.2f}")
+                print()
                 input("Pressione enter para continuar")
                 os.system("cls")
                 
             case 4:
                 transacoes = listar_transacoes()
-                for desc,val,tipo,cat in transacoes:
-                    print(f"[{tipo}] {desc} / {cat} / R$ {val:.2f}")
+                print()
+                for id,desc,val,tipo,cat in transacoes:
+                    print(f"ID: {id} / [{tipo}] {desc} / {cat} / R$ {val:.2f}")
+                print()
                 input("Pressione enter para continuar")
                 os.system("cls")
+            case 5:
+                transacao_id = int(input("Digite o id da transação a ser apagada: "))
+                deletar_transacao(transacao_id)
             case _:
                 print("Opção inválida")
                 
