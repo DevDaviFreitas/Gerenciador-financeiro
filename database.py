@@ -180,6 +180,7 @@ def deletar_transacao(id):
     
     fechar(conexao,cursor)
     
+    return True
         
     
         

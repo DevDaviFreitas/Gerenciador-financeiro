@@ -1,0 +1,61 @@
+from fastapi import FastAPI,HTTPException
+from database import ver_saldo,listar_transacoes,nova_transacao,deletar_transacao
+from pydantic import BaseModel,Field
+
+app = FastAPI(title="Gerenciador Financeiro")
+
+@app.get("/")
+def home():
+    return {"status": "API rodando"}
+
+@app.get("/saldo")
+def consultar_saldo():
+    saldo_atual = ver_saldo()
+    return {"saldo": saldo_atual}
+
+@app.get("/transacoes")
+def ver_transacoes():
+    transacoes = listar_transacoes()
+    return {"transacoes": transacoes}
+
+
+class TransacaoCreate(BaseModel):
+    descricao:str = Field(min_length=1)
+    valor:float = Field(gt=0)
+    tipo:str
+    categoria:str
+    
+@app.post("/transacoes",status_code=201)
+def criar_transacao(dados:TransacaoCreate):
+    tipo_limpo = dados.tipo.strip().lower()
+    if tipo_limpo not in ("entrada","saida"):
+        raise HTTPException(
+            status_code=400, detail="O tipo deve ser 'entrada' ou 'saida' "
+        )
+        
+    nova_transacao(
+        dados.descricao,dados.valor,dados.tipo,dados.categoria
+    )
+    
+    return {
+        "mensagem": "Transação criada com sucesso",
+        "transação": {
+            "descricao": dados.descricao,
+            "valor": dados.valor,
+            "tipo": dados.tipo,
+            "categoria":dados.categoria
+        },
+    }
+    
+@app.delete("/transacoes/{transacao_id}")
+def excluir_transacao(transacao_id:int):
+   
+    
+    resultado = deletar_transacao(transacao_id)
+    
+    if resultado:
+        return {"Resultado":"Transação deletada com sucesso"}
+    
+    raise HTTPException(
+        status_code=404, detail="Transação não encontrada"
+        )

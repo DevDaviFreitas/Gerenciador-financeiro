@@ -9,17 +9,29 @@ def descricao():
     return desc
 def tipo():
     
-    print("-1----DEPOSITAR---")
-    print("-2----SACAR---")
-    
-    opcao = int(input("Escolha uma das opções acima: "))
-    
-    match opcao:
+    while True:
         
-        case 1:
-            return "entrada"
-        case 2:
-            return "saida"    
+        print("-1----Entrada---")
+        print("-2----Saida---")
+        
+        opcao = input("Escolha uma das opções acima: ")
+        
+        if not opcao.strip().isdigit():
+                print("opção inválida")
+                sleep(1.5)
+                os.system("cls")
+                continue
+        opcao = int(opcao.strip())
+        match opcao:
+        
+            case 1:
+                return "entrada"
+            case 2:
+                return "saida" 
+            case _:
+                print("Escolha uma opção válida")   
+                sleep(1)
+                os.system("cls")
 def valor():
     val = float(input("Digite o valor da sua transação: "))
     
