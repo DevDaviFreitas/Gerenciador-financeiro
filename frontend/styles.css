@@ -1,0 +1,409 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+
+    --fundo-principal: #090918;
+    --cards: #111126;
+    --elementos-destacados: #1B1B38;
+
+    --roxo-principal: #7045E8;
+    --verde-entrada: #22C77A;
+    --vermelho-saida: #F04455;
+
+    --texto-principal: #F5F5FF;
+    --texto-secundario: #A5A5C5;
+}
+
+
+body {
+    background-color: var(--fundo-principal);
+    width: 100%;
+}
+
+h1 {
+    color: var(--texto-principal);
+    font-size: 2.3rem;
+}
+
+p {
+    color: var(--texto-secundario);
+    font-size: 1rem;
+}
+
+#cabecalho {
+    padding: 40px;
+    line-height: 40px;
+}
+
+#caixas-saldo {
+    display: grid;
+    grid-template-columns: repeat(1, 300px);
+    grid-template-rows: repeat(3, 150px);
+    gap: 30px;
+    justify-content: center;
+}
+
+
+.box {
+    background-color: wheat;
+    padding: 15px;
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    text-align: center;
+    line-height: 45px;
+
+    transition: 200ms;
+
+    &:hover {
+        transform: scale(1.1);
+    }
+
+}
+
+.box p {
+    font-size: 1.3rem;
+}
+
+.box h2 {
+    font-size: 2rem;
+    color: var(--texto-principal);
+}
+
+
+#box-saldo {
+    background:
+        radial-gradient(circle at 100% 100%,
+            rgba(112, 69, 232, 0.25),
+            transparent 50%),
+        linear-gradient(135deg,
+            #29205B,
+            #111126);
+
+    border: 1px solid #7045E8;
+}
+
+#box-saldo i {
+    position: relative;
+    right: 53px;
+}
+
+
+#box-entrada {
+    background:
+        radial-gradient(circle at 100% 100%,
+            rgba(34, 199, 122, 0.16),
+            transparent 50%),
+        linear-gradient(135deg,
+            #102D29,
+            #111126);
+
+    border: 1px solid rgba(34, 199, 122, 0.25);
+}
+
+#box-entrada i {
+    position: relative;
+    right: 24px;
+}
+
+
+#box-saida {
+    background:
+        radial-gradient(circle at 100% 100%,
+            rgba(240, 68, 85, 0.18),
+            transparent 50%),
+        linear-gradient(135deg,
+            #351B2B,
+            #111126);
+
+    border: 1px solid rgba(240, 68, 85, 0.25);
+}
+
+#box-saida i {
+    position: relative;
+    right: 34px;
+}
+
+i {
+    font-size: 2.3rem;
+    color: var(--texto-secundario);
+
+}
+
+.icon-paragrafo {
+    display: flex;
+    justify-content: center;
+
+}
+
+
+#card-transacoes {
+    background-color: var(--cards);
+    margin-top: 30px;
+    padding: 10px;
+}
+
+#card-transacoes h2 {
+    color: var(--texto-principal);
+    margin-bottom: 15px;
+}
+
+#cabecalho-lista {
+    display: flex;
+}
+
+#cabecalho-lista i {
+    font-size: 1.8rem;
+    margin-right: 10px;
+    color: var(--roxo-principal);
+}
+
+
+.tabela-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+    background: #0d0e1d;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tabela-transacoes {
+    width: 100%;
+    border-collapse: collapse;
+    color: #e5e7eb;
+    font-size: 0.95rem;
+}
+
+.tabela-transacoes thead th {
+    background: #171830;
+    color: #cbd5e1;
+    font-weight: 500;
+    text-align: left;
+    padding: 14px 18px;
+}
+
+.tabela-transacoes tbody td {
+    padding: 14px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: middle;
+}
+
+.tabela-transacoes tbody tr:hover {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.col-valor {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.badge-entrada {
+    background: rgba(34, 197, 94, 0.18);
+    color: #4ade80;
+}
+
+.badge-saida {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+.valor-entrada {
+    color: #4ade80;
+}
+
+.valor-saida {
+    color: #f87171;
+}
+
+
+
+#card-registro {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cards);
+    margin-top: 30px;
+    padding: 10px;
+}
+
+
+#card-registro h2 {
+    color: var(--texto-principal);
+    margin-bottom: 15px;
+}
+
+#div-descricao {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    gap: 10px;
+}
+
+input,
+select {
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    background-color: var(--fundo-principal);
+    color: var(--texto-principal);
+}
+
+option {
+    color: var(--texto-principal);
+}
+
+#div-categoria {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+}
+
+#div-tipo {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+}
+
+#div-tipo-categoria {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+#div-valor {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+}
+
+#div-data {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+}
+
+#div-valor-data {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+#registrar {
+    background-color: var(--roxo-principal);
+    color: var(--texto-principal);
+    font-weight: bold;
+    font-size: 1rem;
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+
+label {
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#card-delete {
+    background-color: var(--cards);
+    margin-top: 30px;
+    padding: 15px;
+}
+
+#card-delete h2 {
+    color: var(--texto-principal);
+    margin-bottom: 20px;
+}
+
+#card-delete i {
+    color: var(--vermelho-saida);
+}
+
+
+#div-delete {
+    display: flex;
+    flex-direction: column;
+}
+
+#btn-excluir {
+    background-color: var(--vermelho-saida);
+    color: var(--texto-principal);
+    font-weight: bold;
+    font-size: 1rem;
+    width: 100%;
+    padding: 10px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+
+
+
+
+@media (min-width: 1000px) {
+
+    #caixas-saldo {
+        display: grid;
+        grid-template-columns: repeat(3, 300px);
+        grid-template-rows: repeat(1, 150px);
+        gap: 30px;
+        justify-content: center;
+    }
+
+    #card-transacoes,#card-registro,#card-delete {
+        width: 90%;
+        margin-inline: auto;
+        background-color: var(--cards);
+        margin-top: 30px;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    #card-delete {
+        width: 60%;
+    }
+
+
+
+}
+
+
+@media (min-width: 1000px) {
+
+    #cabecalho {
+        text-align: center;
+    }
+
+    #caixas-saldo {
+        display: grid;
+        grid-template-columns: repeat(3, 350px);
+        grid-template-rows: repeat(1, 150px);
+        gap: 30px;
+        justify-content: center;
+    }
+}

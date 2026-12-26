@@ -2,6 +2,7 @@ from fastapi import FastAPI,HTTPException
 from database import ver_saldo,listar_transacoes,nova_transacao,deletar_transacao,balanco_geral
 from pydantic import BaseModel,Field
 from fastapi.middleware.cors import CORSMiddleware
+from datetime import date
 
 app = FastAPI(title="Gerenciador Financeiro")
 
@@ -40,6 +41,7 @@ class TransacaoCreate(BaseModel):
     valor:float = Field(gt=0)
     tipo:str
     categoria:str
+    data: date
     
 @app.post("/transacoes",status_code=201)
 def criar_transacao(dados:TransacaoCreate):
@@ -50,7 +52,7 @@ def criar_transacao(dados:TransacaoCreate):
         )
         
     nova_transacao(
-        dados.descricao,dados.valor,dados.tipo,dados.categoria
+        dados.descricao,dados.valor,dados.tipo,dados.categoria,dados.data
     )
     
     return {
@@ -59,7 +61,8 @@ def criar_transacao(dados:TransacaoCreate):
             "descricao": dados.descricao,
             "valor": dados.valor,
             "tipo": dados.tipo,
-            "categoria":dados.categoria
+            "categoria":dados.categoria,
+            "data":dados.data
         },
     }
     

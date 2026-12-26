@@ -52,8 +52,13 @@ async function buscarBalanco() {
 
 }
 
+function formatarData(data) {
+    const [ano, mes, dia] = data.split("-");
+    return `${dia}/${mes}/${ano}`;
+}
+
 async function buscarTransacoes() {
-    const lista = document.getElementById("lista-transacoes")
+    const tabela = document.getElementById("tabela-transacoes")
 
     try {
         const resposta = await fetch(`${API_URL}/transacoes`)
@@ -63,7 +68,7 @@ async function buscarTransacoes() {
         }
 
         const dados = await resposta.json()
-        lista.innerHTML = ""
+        tabela.innerHTML = ""
 
         dados.transacoes.forEach((transacao) => {
 
@@ -72,15 +77,28 @@ async function buscarTransacoes() {
             const valor = transacao[2]
             const tipo = transacao[3]
             const categoria = transacao[4]
+            const data = transacao[5]
 
             const valorFormatado = valor.toLocaleString("pt-BR", {
                 style: "currency",
                 currency: "BRL",
             });
 
-            const item = document.createElement("li")
-            item.textContent = `[#${id}] ${descricao} - ${tipo} - ${categoria}: ${valorFormatado}`
-            lista.appendChild(item)
+            const dataFormatada = formatarData(data);
+
+            const tipoNormalizado = String(tipo).trim().toLowerCase();
+            const classeTipo = tipoNormalizado === "entrada" ? "badge-entrada" : "badge-saida";
+
+            tabela.innerHTML += `
+                <tr>
+                    <td>${id}</td>
+                    <td>${dataFormatada}</td>
+                    <td>${descricao}</td>
+                    <td>${categoria}</td>
+                    <td><span class="badge ${classeTipo}">${tipo}</span></td>
+                    <td>${valorFormatado}</td>
+                </tr>
+            `;
         });
     } catch (erro) {
         console.error("Falha ao buscar transações", erro)
@@ -98,12 +116,14 @@ form.addEventListener("submit", async (evento) => {
     const valor = Number(document.getElementById("valor").value)
     const tipo = document.getElementById("tipo").value
     const categoria = document.getElementById("categoria").value
+    const data = document.getElementById("data").value
 
     const novaTransacao = {
         descricao: descricao,
         valor: valor,
         tipo: tipo,
         categoria: categoria,
+        data: data,
     };
 
     try {

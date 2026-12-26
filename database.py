@@ -13,6 +13,19 @@ def fechar(conexao, cursor):
     conexao.commit()
     cursor.close()
     conexao.close()
+    
+def deletar_tabela():
+    conexao = conectar()
+    cursor = conexao.cursor()
+    
+    cursor.execute (
+        """
+        DROP TABLE IF EXISTS carteira;
+        """
+        
+    )
+    
+    fechar(conexao,cursor)
 
 def tabela_transacao():
     
@@ -27,6 +40,7 @@ def tabela_transacao():
             valor REAL NOT NULL,
             tipo TEXT NOT NULL,
             categoria TEXT NOT NULL,
+            data TEXT NOT NULL,
             carteira_id INTEGER NOT NULL DEFAULT 1,
             FOREIGN KEY (carteira_id) REFERENCES carteira(id)
         )
@@ -60,7 +74,7 @@ def tabela_carteira():
     fechar(conexao,cursor)
     
     
-def nova_transacao(desc,val,tipo,cat):
+def nova_transacao(desc,val,tipo,cat,data):
     
     conexao = conectar()
     cursor = conexao.cursor()
@@ -87,9 +101,9 @@ def nova_transacao(desc,val,tipo,cat):
     
     cursor.execute(
         """
-        INSERT INTO transacao (descricao,valor,tipo,categoria,carteira_id)
-        VALUES (?,?,?,?,?)
-        """,(desc,val,tipo_limpo,cat,1))
+        INSERT INTO transacao (descricao,valor,tipo,categoria,data,carteira_id)
+        VALUES (?,?,?,?,?,?)
+        """,(desc,val,tipo_limpo,cat,data,1))
     
     
     
@@ -124,7 +138,7 @@ def listar_transacoes():
     
     cursor.execute(
         """
-        SELECT id,descricao,valor,tipo,categoria
+        SELECT id,descricao,valor,tipo,categoria,data
         FROM transacao
         ORDER BY id DESC
         """)
@@ -218,3 +232,5 @@ def balanco_geral():
     
     
         
+
+    
