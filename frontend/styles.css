@@ -252,7 +252,7 @@ i {
 #div-descricao {
     display: flex;
     flex-direction: column;
-    padding: 15px;
+    padding: 5px;
     gap: 10px;
 }
 
@@ -272,14 +272,14 @@ option {
 #div-categoria {
     display: flex;
     flex-direction: column;
-    padding: 10px;
+    padding: 5px;
     gap: 10px;
 }
 
 #div-tipo {
     display: flex;
     flex-direction: column;
-    padding: 10px;
+    padding: 5px;
     gap: 10px;
 }
 
@@ -291,14 +291,14 @@ option {
 #div-valor {
     display: flex;
     flex-direction: column;
-    padding: 10px;
+    padding: 5px;
     gap: 10px;
 }
 
 #div-data {
     display: flex;
     flex-direction: column;
-    padding: 10px;
+    padding: 5px;
     gap: 10px;
 }
 
