@@ -182,5 +182,39 @@ def deletar_transacao(id):
     
     return True
         
+        
+def balanco_geral():
+    
+    conexao = conectar()
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            """
+            SELECT COALESCE(SUM(valor), 0)
+            FROM transacao
+            WHERE tipo = 'entrada'
+            """
+        
+        )
+    
+        entrada = cursor.fetchone()[0]
+    
+        cursor.execute(
+                """
+                SELECT COALESCE(SUM(valor), 0)
+                FROM transacao
+                WHERE tipo = 'saida'
+                """
+            
+            )
+        
+        saida = cursor.fetchone()[0]
+    
+        balanco = {"entradas":entrada,"saidas":saida}
+    
+        return balanco
+    finally:
+        fechar(conexao,cursor)
+    
     
         

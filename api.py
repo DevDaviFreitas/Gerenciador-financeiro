@@ -1,8 +1,24 @@
 from fastapi import FastAPI,HTTPException
-from database import ver_saldo,listar_transacoes,nova_transacao,deletar_transacao
+from database import ver_saldo,listar_transacoes,nova_transacao,deletar_transacao,balanco_geral
 from pydantic import BaseModel,Field
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Gerenciador Financeiro")
+
+origins = [
+    
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+    "http://127.0.0.1:3000",
+    "http://localhost:3000",
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+    )
 
 @app.get("/")
 def home():
@@ -59,3 +75,11 @@ def excluir_transacao(transacao_id:int):
     raise HTTPException(
         status_code=404, detail="Transação não encontrada"
         )
+    
+    
+@app.get("/balanco")
+def ver_balanco_geral():
+    
+    return balanco_geral()
+    
+    

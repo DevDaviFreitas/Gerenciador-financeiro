@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador Financeiro</title>
+</head>
+
+<body>
+    <h1>Saldo atual: <span id="saldo">Carregando...</span></h1>
+
+    <h2>Balanço geral: <span id="balanco-entradas">Carregando...</span> <span id="balanco-saidas">Carregando...</span></h2>
+
+    <h2>Transações</h2>
+    <ul id="lista-transacoes">
+        
+    </ul>
+
+    <form action="" id="form-transacao">
+        <label for="descricao">Descrição</label>
+        <input id="descricao" name="descricao" type="text" placeholder="Ex: Comprei uma camiseta...">
+        
+        <label for="valor">Valor</label>
+        <input id="valor" name="valor" type="number" placeholder="Ex: 100.90">
+
+        <label for="tipo">Tipo de Transação</label>
+        <input id="tipo" name="tipo" type="text" placeholder="saida ou entrada" minlength="5" maxlength="7">
+
+        <label for="categoria">Categoria</label>
+        <input id="categoria" name="categoria" type="text" placeholder="Ex: Débito/Credito">
+
+        <button type="submit">Registrar</button>
+    </form>
+
+    <form action="" id="form-delete-transacao">
+        <label for="delete">Deletar Transação</label>
+        <input type="number" name="delete" id="delete" placeholder="Digite o ID da transação a ser deletada: ">
+        <button type="submit">Deletar</button>
+    </form>
+
+    <script src="app.js"></script>
+</body>
+</html>
